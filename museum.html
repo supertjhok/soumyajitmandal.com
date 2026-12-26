@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Interesting Failures · Soumyajit Mandal</title><meta name="description" content="Five engineering mysteries from the laboratory. Choose a diagnostic test and compare your reasoning with the published results.">
+<meta name="author" content="Soumyajit Mandal"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Museum of Interesting Failures · Soumyajit Mandal"><meta property="og:description" content="Five engineering mysteries from the laboratory. Choose a diagnostic test and compare your reasoning with the published results.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Soumyajit Mandal">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><script src="guide.js" defer></script><link rel="icon" href="assets/mark.svg"><script src="site.js" defer></script><link rel="stylesheet" href="museum.css"><script src="museum.js" defer></script><link rel="canonical" href="https://soumyajitmandal.com/museum.html"><meta property="og:url" content="https://soumyajitmandal.com/museum.html"><meta property="og:image" content="https://soumyajitmandal.com/assets/mandal.jpg"><meta property="og:image:alt" content="Soumyajit Mandal"></head>
+<body class="section-explore"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg class="i wave" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.6" d="M0 12h4q1 0 1-3t1 3 1 6 1-6 1-10 1 10 1 10 1-10 1-8 1 8 1 5 1-5 1-3 1 3h6"/></svg>Soumyajit Mandal</a>
+<button class="menuButton" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="explore.html" aria-current="page">Explore</a><a href="code.html">Code</a><a href="industry.html">Industry</a><a href="books.html">Books</a><a href="students.html">Students</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a class="contact" href="cv.html#contact"><svg class="i mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg> Contact</a><a class="siteSearch" aria-label="Search the site" title="Search the site (/)" href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span></a></nav></div></header>
+<main id="main"><section class="intro museumIntro"><div class="wrap"><div>
+      <a class="back" href="explore.html#museum">Explore <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <h1>Museum of Interesting <em>Failures</em></h1>
+      <p>Five puzzles from my work with colleagues. Pick a case, decide what to check, then see what we found.</p>
+    </div></div></section>
+    <div class="wrap gallery">
+      <div class="tickets" role="navigation" aria-label="Museum exhibits"><a href="#radar"><span>01</span>Radar</a><a href="#coils"><span>02</span>Wireless</a><a href="#waves"><span>03</span>Analog</a><a href="#pixels"><span>04</span>X-rays</a><a href="#noise"><span>05</span>Oscillators</a></div>
+      
+        <article class="exhibit" id="radar" aria-labelledby="radar-name">
+          <div class="plate">
+            <figure><div class="plotter"><div class="serial">Fig. 01 <span>Sketch</span></div>
+            <svg viewBox="0 0 440 260" aria-hidden="true" fill="none" stroke="#79dbcc"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 43h21l-10 14z" fill="#79dbcc"/><path d="M76 43h21l-10 14z" fill="#79dbcc"/><path d="M109 43h21l-10 14z" fill="#79dbcc"/><path d="M142 43h21l-10 14z" fill="#79dbcc"/><path d="M175 43h21l-10 14z" fill="#79dbcc"/><path d="M208 43h21l-10 14z" fill="#79dbcc"/><path d="M241 43h21l-10 14z" fill="#79dbcc"/><path d="M274 43h21l-10 14z" fill="#79dbcc"/><path d="M307 43h21l-10 14z" fill="#79dbcc"/><path d="M340 43h21l-10 14z" fill="#79dbcc"/><path d="M373 43h21l-10 14z" fill="#79dbcc"/>
+        <path d="M30 33H410M220 80v125M30 142H206" class="guide"/>
+        <path d="M50 61v46M186 61v46M283 61l-9 81M380 61l-5 88" class="guide"/>
+        <g class="hot" stroke-width="4"><circle cx="327" cy="142" r="56"/></g>
+        <g class="moving" transform="rotate(13 117 142)">
+        <path class="hot" stroke-width="4" d="M40 142h154"/>
+        <path opacity=".42" d="M40 148h154M40 136h154"/></g>
+        <g opacity=".42"><circle cx="327" cy="142" r="49"/><circle cx="327" cy="142" r="62"/></g>
+        <path d="M156 89q13 3 18 22l-7-6m7 6 4-8" class="hot"/><text x="143" y="94" fill="#ffb777">?</text><text x="116" y="234" fill="#f9f3dd">metal plate</text><text x="327" y="234" fill="#f9f3dd">trash can</text></svg></div><label class="experiment" hidden>Tilt the plate
+        <output>13°</output>
+        <input type="range" min="-18" max="18" value="13"
+               aria-label="Tilt the plate" data-unit="°"></label><figcaption>The dashed line marks a level surface. The angle here is illustrative.</figcaption></figure>
+          </div>
+          <div class="caseText">
+            <div class="eyebrow">2020 &nbsp; / &nbsp; Ground-penetrating radar</div>
+            <h2 tabindex="-1" id="radar-name">The crooked plate</h2>
+            <p>We put two objects under a radar array in the lab. A metal trash can lying on its side came out round. A flat metal plate came out straight, but tilted. Was the radar seeing things?</p>
+            <div class="tests" hidden>
+              <h3>What would you check first?</h3>
+              <button type="button" aria-pressed="false" data-note="Adjacent channels were 5 cm apart. A uniform error in that spacing would stretch the picture sideways. How would it tilt a level line?">
+            <span>A</span>Check the spacing of the antennas</button><button type="button" aria-pressed="false" data-note="This gives you an independent reference. A flat surface can be perfectly straight and still be closer to the antennas at one end.">
+            <span>B</span>Measure the height of each end of the plate</button><button type="button" aria-pressed="false" data-note="Worth checking the raw channels. If the echo arrives progressively later across the array, the slope is already there before you draw the image.">
+            <span>C</span>Switch off the image smoothing</button><p class="response" role="status"></p>
+            </div>
+            <details class="finding">
+              <summary>What the paper found</summary>
+              <div class="eyebrow">Setup error</div>
+              <h3>The radar saw the tilt.</h3><p>The paper attributes the slope to how we placed the plate. The circular profile of the trash can was real too. Pulses bent around it and reflected from both its upper and lower surfaces.</p>
+              <p class="lesson">Before calibrating the instrument against a reference, check the reference.</p>
+              <p class="credit">Srivastav et al. · p. 7433, Fig. 20</p>
+              <div class="links"><a class="more" href="https://doi.org/10.1109/TIM.2020.2984415">Read the paper <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="more" href="publications.html#cv360">Full citation <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+              
+            </details>
+            <div class="caseEnd"><button type="button" hidden>Start over</button>
+            <a class="more" href="#coils">Next · Wireless <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="exhibit" id="coils" aria-labelledby="coils-name">
+          <div class="plate">
+            <figure><div class="plotter"><div class="serial">Fig. 02 <span>Sketch</span></div>
+            <svg viewBox="0 0 440 260" aria-hidden="true" fill="none" stroke="#79dbcc"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="56" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="52" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="48" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="100" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="104" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="108" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="112" cy="109" rx="12" ry="56" class="hot"/><path class="guide" d="M60 109h40M60 180v12m0-6h40m0-6v12"/><text x="80" y="220" fill="#f9f3dd">2 cm</text><ellipse cx="190" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="186" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="182" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="178" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="250" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="254" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="258" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="262" cy="109" rx="12" ry="56" class="hot"/><path class="guide" d="M190 109h60M190 180v12m0-6h60m0-6v12"/><text x="220" y="220" fill="#f9f3dd">3 cm</text><ellipse cx="320" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="316" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="312" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="308" cy="109" rx="12" ry="56" class="cool"/><ellipse cx="400" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="404" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="408" cy="109" rx="12" ry="56" class="hot"/><ellipse cx="412" cy="109" rx="12" ry="56" class="hot"/><path class="guide" d="M320 109h80M320 180v12m0-6h80m0-6v12"/><text x="360" y="220" fill="#f9f3dd">4 cm</text></svg></div><figcaption>The same uplink at three coil separations. Each gap adds another centimeter.</figcaption></figure>
+          </div>
+          <div class="caseText">
+            <div class="eyebrow">2008 &nbsp; / &nbsp; Wireless telemetry</div>
+            <h2 tabindex="-1" id="coils-name">One centimeter too far</h2>
+            <p>Two coils carried digital data across a small gap. At 2 cm, the measured bit error rate agreed with our prediction. At 3 and 4 cm, the receiver made more mistakes than the model allowed for.</p>
+            <div class="tests" hidden>
+              <h3>What would you check first?</h3>
+              <button type="button" aria-pressed="false" data-note="Watch the recovered timing as the coils move apart. A brief slip could spoil several bits even if each bit looks easy to detect in isolation.">
+            <span>A</span>Check whether the receiver loses lock</button><button type="button" aria-pressed="false" data-note="A longer run would sharpen the estimate where the model already works. The unexplained errors turn up at the larger gaps.">
+            <span>B</span>Count errors only at 2 cm</button><button type="button" aria-pressed="false" data-note="A weaker signal is expected with distance. The puzzle is the extra errors left over after comparing the data with the prediction.">
+            <span>C</span>Measure received signal strength alone</button><p class="response" role="status"></p>
+            </div>
+            <details class="finding">
+              <summary>What the paper found</summary>
+              <div class="eyebrow">Leading hypothesis</div>
+              <h3>The receiver may have lost its place.</h3><p>The range of data rates over which the receiver’s phase-locked loop stayed locked shrank as we separated the coils. The team suspected that brief losses of timing, called cycle slips, contributed to the excess errors. The experiment did not establish how many errors they caused.</p>
+              <p class="lesson">Look for moments when the assumptions behind an error model stop holding.</p>
+              <p class="credit">Mandal &amp; Sarpeshkar · p. 312, Fig. 24</p>
+              <div class="links"><a class="more" href="https://doi.org/10.1109/tbcas.2008.2005295">Read the paper <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="more" href="publications.html#cv460">Full citation <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="crosslinks"><div><strong>Chips</strong> <a href="chips.html#telemetry">Wireless telemetry pair</a></div></div>
+            </details>
+            <div class="caseEnd"><button type="button" hidden>Start over</button>
+            <a class="more" href="#waves">Next · Analog <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="exhibit" id="waves" aria-labelledby="waves-name">
+          <div class="plate">
+            <figure><div class="plotter"><div class="serial">Fig. 03 <span>Sketch</span></div>
+            <svg viewBox="0 0 440 260" aria-hidden="true" fill="none" stroke="#79dbcc"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><text x="108" y="39" fill="#f9f3dd">radiating end</text><text x="97" y="153" fill="#f9f3dd">fixed end</text><polyline points="52,81.6 54,85.0 56,88.4 58,91.6 60,94.8 62,97.7 64,100.3 66,102.5 68,104.3 70,105.7 72,106.6 74,107.0 76,106.9 78,106.2 80,105.1 82,103.5 84,101.4 86,99.0 88,96.2 90,93.2 92,90.0 94,86.7 96,83.3 98,80.0 100,76.8 102,73.8 104,71.0 106,68.6 108,66.5 110,64.9 112,63.8 114,63.1 116,63.0 118,63.4 120,64.3 122,65.7 124,67.5 126,69.7 128,72.3 130,75.2 132,78.4 134,81.6 136,85.0 138,88.4 140,91.6 142,94.8 144,97.7 146,100.3 148,102.5 150,104.3 152,105.7 154,106.6 156,107.0 158,106.9 160,106.2 162,105.1 164,103.5 166,101.4 168,99.0 170,96.2 172,93.2 174,90.0 176,86.7 178,83.3 180,80.0 182,76.8 184,73.8 186,71.0 188,68.6 190,66.5 192,64.9 194,63.8 196,63.1 198,63.0 200,63.4 202,64.3 204,65.7 206,67.5 208,69.7 210,72.3 212,75.2 214,78.4 216,81.6 218,85.0 220,88.4 222,91.6 224,94.8 226,97.7 228,100.3 230,102.5 232,104.3 234,105.7 236,106.6 238,107.0 240,106.9 242,106.2 244,105.1 246,103.5 248,101.4 250,99.0 252,96.2 254,93.2 256,90.0 258,86.7 260,83.3 262,80.0 264,76.8 266,73.8 268,71.0 270,68.6 272,66.5 274,64.9 276,63.8 278,63.1 280,63.0 282,63.4 284,64.3 286,65.7 288,67.5 290,69.7 292,72.3 294,75.2 296,78.4 298,81.6 300,85.0 302,88.4 304,91.6 306,94.8 308,97.7 310,100.3 312,102.5 314,104.3 316,105.7 318,106.6 320,107.0 322,106.9 324,106.2 326,105.1 328,103.5 330,101.4 332,99.0 334,96.2 336,93.2 338,90.0 340,86.7 342,83.3 344,80.0 346,76.8 348,73.8 350,71.0 352,68.6 354,66.5 356,64.9 358,63.8 360,63.1 362,63.0 364,63.4 366,64.3 368,65.7 370,67.5 372,69.7 374,72.3 376,75.2 378,78.4 380,81.6 382,85.0"/><g class="hot"><polyline points="52,200.4 54,197.0 56,193.6 58,190.4 60,187.2 62,184.3 64,181.7 66,179.5 68,177.7 70,176.3 72,175.4 74,175.0 76,175.1 78,175.8 80,176.9 82,178.5 84,180.6 86,183.0 88,185.8 90,188.8 92,192.0 94,195.3 96,198.7 98,202.0 100,205.2 102,208.2 104,211.0 106,213.4 108,215.5 110,217.1 112,218.2 114,218.9 116,219.0 118,218.6 120,217.7 122,216.3 124,214.5 126,212.3 128,209.7 130,206.8 132,203.6 134,200.4 136,197.0 138,193.6 140,190.4 142,187.2 144,184.3 146,181.7 148,179.5 150,177.7 152,176.3 154,175.4 156,175.0 158,175.1 160,175.8 162,176.9 164,178.5 166,180.6 168,183.0 170,185.8 172,188.8 174,192.0 176,195.3 178,198.7 180,202.0 182,205.2 184,208.2 186,211.0 188,213.4 190,215.5 192,217.1 194,218.2 196,218.9 198,219.0 200,218.6 202,217.7 204,216.3 206,214.5 208,212.3 210,209.7 212,206.8 214,203.6 216,200.4 218,197.0 220,193.6 222,190.4 224,187.2 226,184.3 228,181.7 230,179.5 232,177.7 234,176.3 236,175.4 238,175.0 240,175.1 242,175.8 244,176.9 246,178.5 248,180.6 250,183.0 252,185.8 254,188.8 256,192.0 258,195.3 260,198.7 262,202.0 264,205.2 266,208.2 268,211.0 270,213.4 272,215.5 274,217.1 276,218.2 278,218.9 280,219.0 282,218.6 284,217.7 286,216.3 288,214.5 290,212.3 292,209.7 294,206.8 296,203.6 298,200.4 300,197.0 302,193.6 304,190.4 306,187.2 308,184.3 310,181.7 312,179.5 314,177.7 316,176.3 318,175.4 320,175.0 322,175.1 324,175.8 326,176.9 328,178.5 330,180.6 332,183.0 334,185.8 336,188.8 338,192.0 340,195.3 342,198.7 344,202.0 346,205.2 348,208.2 350,211.0 352,213.4 354,215.5 356,217.1 358,218.2 360,218.9 362,219.0 364,218.6 366,217.7 368,216.3 370,214.5 372,212.3 374,209.7 376,206.8 378,203.6 380,200.4 382,197.0"/></g><path class="guide" d="M335 30v87"/><path d="M265 45h140l-9-7m9 7-9 7M382 135v96m-111-82h86l-8-7m8 7-8 7"/><path class="hot" d="M357 231h-86l8-7m-8 7 8 7"/></svg></div><figcaption>Two ways to end a simulated medium. Arrows trace the path of the wave.</figcaption></figure>
+          </div>
+          <div class="caseText">
+            <div class="eyebrow">2021 &nbsp; / &nbsp; Analog computing</div>
+            <h2 tabindex="-1" id="waves-name">The wave that came back</h2>
+            <p>An analog chip solved a wave equation. We compared it with a numerical solution. The chip did well when the wave could escape. Give it a reflecting wall and the wave bounced back on cue, yet the error grew.</p>
+            <div class="tests" hidden>
+              <h3>What would you check first?</h3>
+              <button type="button" aria-pressed="false" data-note="A fixed end is supposed to send the wave back. The reference calculation uses the same boundary condition.">
+            <span>A</span>Check whether the reflection is a bug</button><button type="button" aria-pressed="false" data-note="Both runs used a 10 MHz clock and a 500 kHz input. That leaves the boundary as a particularly useful difference.">
+            <span>B</span>Compare the two clock settings</button><button type="button" aria-pressed="false" data-note="Each pass gives small discrepancies another chance to affect the result. Compare that with an outgoing wave that leaves the chip’s simulated world.">
+            <span>C</span>Follow the error over repeated trips</button><p class="response" role="status"></p>
+            </div>
+            <details class="finding">
+              <summary>What the paper found</summary>
+              <div class="eyebrow">Proposed explanation</div>
+              <h3>Each reflection could carry errors forward.</h3><p>With a fixed boundary, the normalized mean-square error reached 5–15% across the measured positions. The authors suggested that small errors accumulated as the wave crossed the simulated medium repeatedly. A wave leaving through a radiating boundary ends that process.</p>
+              <p class="lesson">A convincing waveform can hide a growing numerical error.</p>
+              <p class="credit">Liang et al. · pp. 2889–2890, Figs. 10 &amp; 13</p>
+              <div class="links"><a class="more" href="https://doi.org/10.1109/JSSC.2021.3074003">Read the paper <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="more" href="publications.html#cv344">Full citation <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="crosslinks"><div><strong>Chips</strong> <a href="chips.html#offset">Offset-cancelling wave solver</a></div><div><strong>Projects</strong> <a href="analog-waves.html">Computing with moving waves</a></div></div>
+            </details>
+            <div class="caseEnd"><button type="button" hidden>Start over</button>
+            <a class="more" href="#pixels">Next · X-rays <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="exhibit" id="pixels" aria-labelledby="pixels-name">
+          <div class="plate">
+            <figure><div class="plotter"><div class="serial">Fig. 04 <span>Sketch</span></div>
+            <svg viewBox="0 0 440 260" aria-hidden="true" fill="none" stroke="#79dbcc"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><text x="221" y="37" fill="#f9f3dd">common threshold</text><path d="M26 128H414" class="guide moving"/><path d="M44 128v20" opacity=".6"/><path class="hot" stroke-width="5" d="M35 148h19"/><text x="44" y="229" fill="#f9f3dd">1</text><path d="M76 128v-44" opacity=".6"/><path class="hot" stroke-width="5" d="M67 84h19"/><text x="76" y="229" fill="#f9f3dd">2</text><path d="M108 128v13" opacity=".6"/><path class="hot" stroke-width="5" d="M99 141h19"/><text x="108" y="229" fill="#f9f3dd">3</text><path d="M140 128v55" opacity=".6"/><path class="hot" stroke-width="5" d="M131 183h19"/><text x="140" y="229" fill="#f9f3dd">4</text><path d="M172 128v-64" opacity=".6"/><path class="hot" stroke-width="5" d="M163 64h19"/><text x="172" y="229" fill="#f9f3dd">5</text><path d="M204 128v32" opacity=".6"/><path class="hot" stroke-width="5" d="M195 160h19"/><text x="204" y="229" fill="#f9f3dd">6</text><path d="M236 128v-14" opacity=".6"/><path class="hot" stroke-width="5" d="M227 114h19"/><text x="236" y="229" fill="#f9f3dd">7</text><path d="M268 128v74" opacity=".6"/><path class="hot" stroke-width="5" d="M259 202h19"/><text x="268" y="229" fill="#f9f3dd">8</text><path d="M300 128v-34" opacity=".6"/><path class="hot" stroke-width="5" d="M291 94h19"/><text x="300" y="229" fill="#f9f3dd">9</text><path d="M332 128v22" opacity=".6"/><path class="hot" stroke-width="5" d="M323 150h19"/><text x="332" y="229" fill="#f9f3dd">10</text><path d="M364 128v-63" opacity=".6"/><path class="hot" stroke-width="5" d="M355 65h19"/><text x="364" y="229" fill="#f9f3dd">11</text><path d="M396 128v4" opacity=".6"/><path class="hot" stroke-width="5" d="M387 132h19"/><text x="396" y="229" fill="#f9f3dd">12</text></svg></div><label class="experiment" hidden>Shift the threshold
+        <output>0 steps</output>
+        <input type="range" min="-7" max="7" value="0"
+               aria-label="Shift the threshold" data-unit=" steps"></label><figcaption>Illustrative pixel baselines with a common trim setting. Move the dashed threshold line and watch the spread.</figcaption></figure>
+          </div>
+          <div class="caseText">
+            <div class="eyebrow">2026 &nbsp; / &nbsp; X-ray detection</div>
+            <h2 tabindex="-1" id="pixels-name">A different zero for every pixel</h2>
+            <p>Give every pixel on the 3FI detector the same digital setting and measure its baseline voltage. The spread across the array was 79 mV, measured as a standard deviation. How do you set one threshold for detecting pulses?</p>
+            <div class="tests" hidden>
+              <h3>What would you check first?</h3>
+              <button type="button" aria-pressed="false" data-note="That changes where the line sits. It leaves the differences between pixels untouched.">
+            <span>A</span>Move the threshold for the entire array</button><button type="button" aria-pressed="false" data-note="Scan each pixel’s adjustment range and keep the setting that brings its baseline closest to the shared threshold.">
+            <span>B</span>Find a separate setting for each pixel</button><button type="button" aria-pressed="false" data-note="Averaging can estimate a stable offset more precisely. The offset itself will still be there.">
+            <span>C</span>Average more readings of each pixel</button><p class="response" role="status"></p>
+            </div>
+            <details class="finding">
+              <summary>What the paper found</summary>
+              <div class="eyebrow">Measured correction</div>
+              <h3>Equal settings gave unequal voltages.</h3><p>The team swept the 8-bit trim control and chose a code for each pixel. The standard deviation fell from 79 mV to 0.98 mV, about an 81-fold reduction in baseline spread. The detector’s energy resolution is a separate measurement.</p>
+              <p class="lesson">When channels differ, matching their outputs can require different inputs.</p>
+              <p class="credit">Maj et al. · p. 159, Fig. 9</p>
+              <div class="links"><a class="more" href="https://doi.org/10.1107/S1600577525010501">Read the paper <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="more" href="publications.html#cv279">Full citation <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="crosslinks"><div><strong>Chips</strong> <a href="chips.html#xray">3FI X-ray imager</a></div><div><strong>Projects</strong> <a href="pixel-detectors.html">Powering and reading out pixel sensors</a></div></div>
+            </details>
+            <div class="caseEnd"><button type="button" hidden>Start over</button>
+            <a class="more" href="#noise">Next · Oscillators <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="exhibit" id="noise" aria-labelledby="noise-name">
+          <div class="plate">
+            <figure><div class="plotter"><div class="serial">Fig. 05 <span>Comparison</span></div>
+            <svg viewBox="0 0 440 260" aria-hidden="true" fill="none" stroke="#79dbcc"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><text x="107" y="63" fill="#f9f3dd">model</text><text x="131" y="161" fill="#f9f3dd">measurement</text><path d="M57 54v156" class="guide"/><path d="M57 87h20" stroke-width="18" stroke-linecap="butt"/><path d="M57 187h280" class="hot" stroke-width="18" stroke-linecap="butt"/><text x="126" y="92" fill="#f9f3dd">0.5 dB</text><text x="375" y="192" fill="#ffb777">7 dB</text></svg></div><figcaption>Phase-noise variation over the same control sweep, measured 1 kHz from the carrier.</figcaption></figure>
+          </div>
+          <div class="caseText">
+            <div class="eyebrow">2019 &nbsp; / &nbsp; MEMS oscillators</div>
+            <h2 tabindex="-1" id="noise-name">Right minimum, wrong magnitude</h2>
+            <p>Two coupled micromechanical oscillators showed the least phase noise a quarter cycle apart, just as expected. As we turned the phase control, the model predicted about 0.5 dB of variation in phase noise. We measured about 7 dB.</p>
+            <div class="tests" hidden>
+              <h3>What would you check first?</h3>
+              <button type="button" aria-pressed="false" data-note="The outputs were in quadrature, a quarter cycle apart, near the minimum. That confirms one prediction while leaving the size of the swing unexplained.">
+            <span>A</span>Check the location of the minimum</button><button type="button" aria-pressed="false" data-note="The comparison is at a fixed 1 kHz offset. Moving along the noise spectrum would answer a different question.">
+            <span>B</span>Check the frequency offset</button><button type="button" aria-pressed="false" data-note="The same disturbance can affect timing differently depending on when it arrives. What if the strength of the disturbance also changes during the cycle?">
+            <span>C</span>Ask when noise enters the cycle</button><p class="response" role="status"></p>
+            </div>
+            <details class="finding">
+              <summary>What the paper found</summary>
+              <div class="eyebrow">Open in the paper</div>
+              <h3>Timing could matter twice.</h3><p>The authors sketched a model in which both the noise generated by each resonator and the other oscillator’s sensitivity to it vary during a cycle. Their timing could help explain the strong effect near quadrature. The paper leaves quantitative confirmation for future work.</p>
+              <p class="lesson">Check the size of an effect even when the theory picks the right operating point.</p>
+              <p class="credit">Islam et al. · pp. 4169–4170, Fig. 32</p>
+              <div class="links"><a class="more" href="https://doi.org/10.1109/TCSI.2019.2926383">Read the paper <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="more" href="publications.html#cv372">Full citation <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="crosslinks"><div><strong>Chips</strong> <a href="chips.html#mems">MEMS oscillator feedback</a></div></div>
+            </details>
+            <div class="caseEnd"><button type="button" hidden>Start over</button>
+            <a class="more" href="#radar">Next · Radar <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+    </div><aside class="waypoint" hidden data-route="test" data-target="pixels">
+             <div><a href="index.html#path-test">Testing a design · 3/5</a><p>Switch to a different design. Why do X-ray pixels disagree in the dark?</p></div>
+             <div><a href="autonomous.html?trail=test#chip-review">← Back</a><a href="chips.html?trail=test#xray">Inspect the imager →</a></div></aside></main>
+<footer><div class="wrap"><span>© 2026 Soumyajit Mandal</span><div class="links"><a class="more" href="search.html">Search <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="index.html#trails">Guided questions <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="mailto:smandal@bnl.gov">Email <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit">GitHub · mandalsoumyajit <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/supertjhok">GitHub · supertjhok <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://orcid.org/0000-0001-9070-2337">ORCID <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></footer></body></html>

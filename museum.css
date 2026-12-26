@@ -1,0 +1,78 @@
+.museumIntro{padding:28px 0 32px}
+.museumIntro .back{margin-bottom:12px;color:var(--accent)}
+.museumIntro h1{font-size:clamp(41px,5vw,69px)}
+.museumIntro em{color:var(--mark)}
+.museumIntro p{font-size:18px;margin-top:12px;max-width:860px}
+.gallery{margin:30px auto 68px}
+.tickets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-bottom:2px solid var(--ink)}
+.tickets a{transition:none;display:flex;align-items:center;gap:14px;background:var(--pale);padding:14px 8%;font-weight:600;font-size:16px;border-radius:4px 4px 0 0}
+.tickets span{font:600 14px var(--mono);color:var(--mark);border-right:1px dashed #bfb8ac;padding-right:14px}
+.tickets a:hover{background:#e6f1ea}
+.tickets a[aria-current]{background:var(--ink);color:white}
+.tickets a[aria-current] span{color:#ffb777}
+.exhibit{display:grid;grid-template-columns:minmax(0,44%) 1fr;gap:6%;align-items:start;padding-block:36px 18px;scroll-margin-top:84px}
+.exhibit+.exhibit{border-top:1px solid var(--line)}
+.gallery.ready .exhibit{border:0}
+.plate{padding-top:4px}
+.plotter{background:linear-gradient(#a5cfde12 1px,transparent 1px),linear-gradient(90deg,#a5cfde12 1px,transparent 1px),#132f41;background-size:22px 22px;border:6px solid var(--ink);border-radius:5px;box-shadow:0 0 0 1px #55707a inset,3px 4px 0 #dcd7c7;padding:16px}
+.serial{display:flex;justify-content:space-between;font:600 13px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#ffb777}
+.serial span{color:#d6e8e6}
+.plotter svg{display:block;width:100%}
+.plotter text{font:16px var(--mono);text-anchor:middle;stroke:none}
+.plotter .hot{stroke:#ffb777}
+.plotter .guide{stroke:#d6e8e6;stroke-width:1.5;stroke-dasharray:4 6}
+.experiment{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:15px;font-weight:600;margin-top:16px}
+.experiment output{color:var(--accent);font:600 15px var(--mono)}
+.experiment input{grid-column:1/-1;display:block;width:100%;height:26px;margin:3px 0 0;accent-color:var(--accent);cursor:pointer}
+.plate figcaption{margin:12px 0 0;font:italic 18px/1.4 var(--serif);color:var(--text);max-width:46ch}
+.exhibit h2{margin:8px 0 13px}
+.exhibit h2:focus{outline:none}
+.tests{margin:22px 0 15px}
+.tests h3{font-size:22px;margin-bottom:10px}
+.tests button{display:flex;align-items:center;gap:13px;width:100%;border:1px solid #c4cfc6;border-radius:4px;margin:6px 0;padding:10px 13px;line-height:1.35;font-size:16px;text-align:left}
+.tests button span{font:600 15px var(--mono);color:var(--accent)}
+.tests button:hover{border-color:var(--accent)}
+.tests button[aria-pressed=true]{border-color:var(--accent);background:#edf5ed;box-shadow:inset 4px 0 var(--accent)}
+.response:not(:empty){padding:10px 0 4px;color:var(--accent)}
+.finding{margin-top:13px}
+.finding summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--ink);color:white;font-weight:600;list-style:none;border-radius:4px;padding:10px 14px;font-size:16px}
+.finding summary::-webkit-details-marker{display:none}
+.finding summary:hover{background:var(--accent)}
+.finding summary:focus-visible{outline:3px solid #d39436;outline-offset:4px}
+.finding summary:after{content:'+';font:23px var(--mono);color:#ffb777}
+.finding[open] summary:after{content:'−'}
+.finding .eyebrow{margin:24px 0 8px;color:var(--mark)}
+.finding h3{margin-bottom:10px}
+.lesson{border-left:3px solid var(--mark);margin:19px 0;padding-left:15px;font:italic 21px/1.36 var(--serif)}
+.credit{font-size:15px}
+.finding .links{margin-top:5px}
+.caseEnd{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:19px}
+.caseEnd button{margin-right:auto;padding:6px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:891px){.plate{position:sticky;top:24px}}
+@media(max-width:1000px){.tickets a{padding:12px 7%;gap:8px}.tickets span{padding-right:8px}}
+@media(max-width:890px){
+  .tickets{display:flex;flex-wrap:wrap;gap:5px;border:none}
+  .tickets a{border-radius:3px;padding:10px 12px;font-size:15px;flex:auto;justify-content:center}
+  .gallery{margin-top:18px}
+  .exhibit{display:flex;flex-direction:column;gap:16px;padding-top:25px;scroll-margin-top:20px}
+  .caseText{display:contents}
+  .caseText .eyebrow{order:-3}
+  .caseText h2{order:-2;margin:-10px 0 -5px}
+  .caseText>p{order:-1}
+  .plate{align-self:center;width:min(100%,430px)}
+  .plotter{padding:12px}
+  .plate figcaption{font-size:16px;margin-top:11px}
+  .tests,.finding,.caseEnd{width:100%;margin:0}
+  .caseEnd{padding-bottom:18px}
+}
+@media(max-width:520px){
+  .museumIntro{padding:19px 0 23px}
+  .museumIntro p{font-size:16px}
+  .tickets a{font-size:14px;padding:9px 8px;gap:6px}
+  .tickets span{font-size:12px;padding-right:5px}
+  .plotter{padding:10px 4px}
+  .serial{font-size:11px;padding:0 6px}
+  .tests button,.finding summary{font-size:15px}
+  .exhibit{font-size:16px}
+}
+

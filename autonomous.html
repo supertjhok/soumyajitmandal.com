@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous laboratory · Soumyajit Mandal</title><meta name="description" content="Tune a simulated NMR receiver and review real results from desktop NMR and Spec2Si.">
+<meta name="author" content="Soumyajit Mandal"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Autonomous laboratory · Soumyajit Mandal"><meta property="og:description" content="Tune a simulated NMR receiver and review real results from desktop NMR and Spec2Si.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Soumyajit Mandal">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><script src="guide.js" defer></script><link rel="icon" href="assets/mark.svg"><script src="site.js" defer></script><link rel="stylesheet" href="autonomous.css"><script src="autonomous.js" defer></script><link rel="canonical" href="https://soumyajitmandal.com/autonomous.html"><meta property="og:url" content="https://soumyajitmandal.com/autonomous.html"><meta property="og:image" content="https://soumyajitmandal.com/assets/mandal.jpg"><meta property="og:image:alt" content="Soumyajit Mandal"></head>
+<body class="section-explore"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg class="i wave" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.6" d="M0 12h4q1 0 1-3t1 3 1 6 1-6 1-10 1 10 1 10 1-10 1-8 1 8 1 5 1-5 1-3 1 3h6"/></svg>Soumyajit Mandal</a>
+<button class="menuButton" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="explore.html" aria-current="page">Explore</a><a href="code.html">Code</a><a href="industry.html">Industry</a><a href="books.html">Books</a><a href="students.html">Students</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a class="contact" href="cv.html#contact"><svg class="i mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg> Contact</a><a class="siteSearch" aria-label="Search the site" title="Search the site (/)" href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span></a></nav></div></header>
+<main id="main"><section class="intro autoIntro"><div class="wrap"><div>
+    <a class="back" href="explore.html">Explore <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    <h1>Autonomous laboratory</h1>
+    <p>When should an instrument make its own decisions? Try tuning a virtual spectrometer, then judge two real results from the bench and the chip design lab.</p></div>
+    <img src="assets/scope-sketch.svg" width="288" height="226" alt=""></div></section>
+
+    <section class="wrap chapter" id="autotune">
+      <div class="eyebrow">Experiment 01 · Interactive simulation</div>
+      <h2>Can the receiver find its signal?</h2>
+      <p>A magnet warms up and the resonance shifts. The controller can try different frequencies, but a stray signal may fool it. Choose what it should maximize, then let it search.</p>
+      <noscript>Enable JavaScript to run the frequency search. The research notes below also work offline.</noscript>
+      <div class="autoBench">
+        <div class="scope">
+          <div class="traceKey"><span>Sample in</span><span>Empty</span><span>Difference</span></div>
+          <svg id="sweep" viewBox="0 0 600 280" role="img" aria-label="Simulated amplitude versus frequency offset"></svg>
+          <div class="readings"><div>Probes<strong id="probes">0</strong></div><div>Best offset<strong id="best">—</strong></div><div>Target error<strong id="error">—</strong></div></div>
+        </div>
+        <div class="settings">
+          <h3>Search settings</h3>
+          <label>Choose the largest<select id="objective"><option value="raw">Raw amplitude</option><option value="net">Sample minus empty</option></select></label>
+          <label>Resonance offset <output for="drift" id="shift">+18 kHz</output>
+          <input type="range" id="drift" min="6" max="32" step="1" value="18"></label>
+          <label class="inject"><input type="checkbox" id="leak" checked> Add interference</label>
+          <div class="actions"><button type="button" class="button" id="run">Run search</button><button id="step">Step</button><button id="restart">Reset</button></div>
+        </div>
+      </div>
+      <div class="interpret"><strong id="stage">Before the first probe</strong><p id="explain" role="status">The lines show the simulated instrument response. The controller sees only the points it probes. Try the raw amplitude first.</p></div>
+      <details id="log"><summary>Probe log and search rule</summary>
+        <p>The first nine probes span −40 to +40 kHz in 10 kHz steps. The controller measures every 1 kHz within 5 kHz of its best coarse result, skipping previously measured points. Changing a setting clears the log.</p>
+        <p>The sample contributes a unit-height Gaussian peak with a 6 kHz standard deviation. Interference adds another peak, height 1.35, centered at −20 kHz with a 4 kHz standard deviation. It is identical in the empty run. This simplified model adds scalar amplitudes and omits noise and phase. The controller follows a fixed rule. No AI service or instrument is connected.</p>
+        <div class="dataScroll"><table><caption>Simulated amplitudes in relative units</caption><thead><tr><th>Probe</th><th>Offset (kHz)</th><th>Sample in</th><th>Empty</th><th>Difference</th></tr></thead><tbody id="samples"></tbody></table></div>
+      </details>
+      <aside class="margin"><h3>Where the idea came from</h3>
+      <p>In 2019, David Ariando, Cheng Chen, Mason Greer and I described a portable NMR spectrometer at Case Western Reserve University. An FPGA acquired data and an onboard processor used it to adjust the instrument. We demonstrated automatic frequency tuning as the temperature changed. The experiment above is a teaching model of the decision, with an extra interference problem.</p>
+      <div class="links"><a class="more" href="publications.html#cv380">2019 paper <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="portable-resonance.html">Portable NMR project <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="explore.html#spin-echo">Spin-echo simulator <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></aside>
+    </section>
+    <section class="wash"><div class="wrap chapter" id="water">
+      <div class="eyebrow">Experiment 02 · Desktop NMR · December 2026</div>
+      <h2>Why was the empty probe louder?</h2>
+      <div class="caseGrid"><div>
+        <p>When I removed a tube of tap water, the voltage at the expected echo times went <em>up</em>. I had used Claude Code in designing the spectrometer, writing software and analyzing measurements. Here the decisive test was a physical one. What did the receiver see with the sample out?</p>
+        <p>Compare the single scans with the result of combining eight scans with different pulse phases. The ranges are from the bench log.</p>
+      </div>
+      <div class="measure">
+        <div class="modes" role="group" aria-label="View the measured voltages"><button aria-pressed="true" id="single">Single scans</button><button aria-pressed="false" id="cycled">After phase cycling</button></div>
+        <div id="comparison" aria-live="polite">
+          <div>Water in <strong id="waterV">89–103 mV</strong></div><div class="track"><i id="waterBar" style="left:44.5%;width:7%"></i></div>
+          <div>Empty <strong id="emptyV">174–184 mV</strong></div><div class="track"><i id="emptyBar" style="left:87%;width:5%"></i></div>
+          <div class="scale"><span>0</span><span id="mid">100</span><span id="max">200 mV</span></div>
+          <p id="observed">The larger raw voltage came from the empty probe.</p>
+        </div>
+      </div></div>
+      <details><summary>What the control revealed</summary>
+        <p>Some of the transmitted carrier leaked into the receiver. Its contribution stayed much the same when the phase of the first pulse changed. Combining scans with the right signs suppressed that contribution. The water signal decayed from about 13 mV. The empty control stayed nearly flat at 5–9 mV.</p>
+        <p>A later, longer run with the empty control subtracted gave a decay time of 308 ± 16 ms. The pulses excited only part of the broad resonance line, so that number characterizes this echo train. It would be misleading to report it as the intrinsic T₂ of tap water.</p>
+      </details>
+      <div class="links"><a class="more" href="desktop-nmr.html">The spectrometer <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit/nmr-system/blob/main/measurements/v1_bringup/README.md#L109-L124">First water echoes <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit/nmr-system/blob/main/measurements/v1_bringup/README.md#L185-L193">Longer run <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </div></section>
+    <section class="wrap chapter" id="chip-review">
+      <div class="eyebrow">Experiment 03 · Spec2Si · September 2026</div>
+      <h2>The job finished. Did the circuit pass?</h2>
+      <p>In the STRATA project, part of Phase 1 of the Genesis Mission, I work on AI agents for chip design. The Spec2Si worker can make a bounded change in an isolated copy, run checks and return a report. An engineer reviews the result before merging.</p>
+      <p>Consider an actual buffer characterization run. The software completed its work. Only five of fifteen fits met the linearity criterion.</p>
+      <div class="verdict">
+        <div class="fitStats"><strong>5 / 15</strong> linear fits
+        <div class="fits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Counts grouped by outcome</small></div>
+        <div><h3>What should the report say?</h3>
+        <div class="choices"><button data-pick="pass">Design passed</button><button data-pick="fail">Linearity check failed</button><button data-pick="crash">Job crashed</button></div>
+        <p id="answer" role="status">Choose a verdict to compare with the project log.</p></div>
+      </div>
+      <div class="links"><a class="more" href="spec2si.html">Spec2Si story <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit/spec2si-flowkit/blob/05f344a952a46b86d6d1108af64d11872dc25131/docs/agentic_workflow_status.md#L23">Pilot results <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit/spec2si-flowkit/blob/05f344a952a46b86d6d1108af64d11872dc25131/worker/README.md#L8-L26">How the worker operates <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </section>
+    <aside class="wrap next"><span>From the MIT archives</span><a class="more" href="explore.html#curio-7">Why give a heart monitor a second microphone? <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></aside><aside class="waypoint" hidden data-route="echo" data-target="water">
+             <div><a href="index.html#path-echo">Spin echoes · 3/5</a><p>Compare a water sample with an empty probe.</p></div>
+             <div><a href="desktop-nmr.html?trail=echo">← Back</a><a href="family.html?trail=echo#ariando">Meet David →</a></div></aside><aside class="waypoint" hidden data-route="test" data-target="chip-review">
+             <div><a href="index.html#path-test">Testing a design · 2/5</a><p>Decide whether the buffer characterization passes.</p></div>
+             <div><a href="spec2si.html?trail=test">← Back</a><a href="museum.html?trail=test#pixels">Try a real diagnosis →</a></div></aside></main>
+<footer><div class="wrap"><span>© 2026 Soumyajit Mandal</span><div class="links"><a class="more" href="search.html">Search <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="index.html#trails">Guided questions <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="more" href="mailto:smandal@bnl.gov">Email <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/mandalsoumyajit">GitHub · mandalsoumyajit <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://github.com/supertjhok">GitHub · supertjhok <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="https://orcid.org/0000-0001-9070-2337">ORCID <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></footer></body></html>

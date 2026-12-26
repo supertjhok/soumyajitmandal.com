@@ -1,0 +1,73 @@
+.timeIntro{padding:32px 0}
+.timeIntro em{color:var(--mark)}
+.timeIntro .more{flex:none;color:var(--accent)}
+.timeIntro p{font-size:18px;margin-top:12px}
+.chronology{margin-block:24px 54px}
+.timeBar,.yearButtons,.careerRow,.tickLine{display:flex;align-items:center}
+.timeBar{gap:22px;margin-bottom:15px}
+.timeBar p,.timeEnd p{font-size:15px}
+.yearButtons{gap:6px}
+.yearButtons button,.yearButtons select{background:var(--page);height:41px;border:1px solid #a2b6af;border-radius:3px;padding:0 12px;font-size:22px}
+.yearButtons select{font:600 21px var(--mono);color:var(--mark)}
+.yearButtons button:disabled{opacity:.33;cursor:default}
+.yearButtons button:hover:enabled{color:white;background:var(--accent)}
+.careerChart{--margin:130px;position:relative;padding-bottom:3px;margin-right:6px}
+.careerRow button{width:var(--margin);text-align:left;padding:3px 0;font:600 15px/1.35 var(--sans)}
+.careerRow button:hover{color:var(--accent);text-decoration:underline}
+.track{flex:1;display:grid;grid-template-columns:repeat(var(--years),1fr);align-items:center;min-width:0}
+.careerRow .track{height:27px;background:linear-gradient(90deg,#d2dbd0 1px,transparent 1px) 0 0/calc(100% / var(--years)) 100%,linear-gradient(#0000 49%,#dedfd8 49% 52%,#0000 52%)}
+.band{height:15px;background:var(--accent);border-radius:3px;margin:0 1px;position:relative}
+.band:before,.band:after{content:'';position:absolute;background:#fff9e9;width:5px;height:5px;top:5px;left:5px;border-radius:50%}
+.band:after{left:auto;right:5px}
+.b1,.b4{background:var(--ink)}
+.b3,.b5{background:#99652a}
+.tickLine{margin-left:var(--margin);margin-top:6px}
+.tickLine span{text-align:center;font:13px var(--mono);color:var(--text);min-width:0}
+.cursorArea{position:absolute;inset:0 0 23px var(--margin)}
+.cursor{position:absolute;left:var(--cursor);transform:translateX(-50%);top:-2px;bottom:0;border-left:2px solid var(--mark);box-shadow:1px 0 #ffffffcc,-1px 0 #ffffffcc}
+.cursor:before,.cursor:after{content:'';position:absolute;left:-7px;top:-4px;border:6px solid transparent;border-top:9px solid var(--mark)}
+.cursor:after{top:auto;bottom:-6px;transform:rotate(180deg)}
+.cursorArea input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize}
+.cursorArea:focus-within{outline:2px solid #c48424;outline-offset:5px}
+.srTime{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.yearEntry{scroll-margin-top:300px}
+.highlight{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:5%;padding:26px 0;border-top:1px solid var(--line);margin-top:21px}
+.highlight>div{max-width:690px}
+.highlight .eyebrow a{text-decoration:underline;text-underline-offset:3px}
+.highlight h2{margin:9px 0 14px}
+.highlight .links,.timeEnd .links{margin-top:17px}
+.highlight img{width:100%;height:215px;object-fit:contain;border-radius:4px}
+.yearLists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:25px 4%;margin-bottom:30px}
+.yearLists section{border-top:2px solid var(--ink);padding-top:15px}
+.yearLists small{font:600 14px var(--mono);color:var(--mark)}
+.yearLists ul{list-style:none;padding:0;margin:12px 0}
+.yearLists a{display:block;padding:7px 0;border-bottom:1px solid var(--line);color:var(--accent);font-size:16px}
+.yearLists a:hover{text-decoration:underline}
+.timeEnd{border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:910px){
+ .tickLine span:nth-child(4n+3):not(:last-child){visibility:hidden}
+ .tickLine span{font-size:11px}
+ .tickLine span:first-child{text-align:left}
+ .tickLine span:last-child{justify-self:end}
+ .careerChart{--margin:110px}
+ .highlight img{height:180px}
+}
+@media(max-width:700px){
+ .timeIntro>.wrap,.timeBar{display:block}
+ .timeIntro .more{margin-top:14px}
+ .timeIntro p{font-size:16px}
+ .timeIntro h1{font-size:clamp(36px,9vw,48px)}
+ .chronology{margin-top:17px}
+ .timeBar p{font-size:14px;margin-top:8px}
+ .careerChart{--margin:96px}
+ .careerRow button{font-size:13px;height:30px}
+ .careerRow .track{height:30px}
+ .tickLine span:nth-child(21){visibility:hidden}
+ .tickLine span:nth-child(4n+5){justify-self:center}
+ .highlight{display:flex;flex-direction:column;gap:14px;align-items:stretch;padding-top:20px}
+ .highlight img{height:145px}
+ .highlight .links{gap:10px 16px}
+ .yearEntry{scroll-margin-top:340px}
+}
+@media(max-width:420px){.tickLine span:nth-child(5),.tickLine span:nth-child(13){visibility:hidden}}
+

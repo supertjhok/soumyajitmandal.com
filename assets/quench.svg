@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="Segoe UI,Arial,sans-serif" fill="#fffaf0">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a2c9dc" opacity=".12" fill="none"/></pattern>
+<linearGradient id="hot"><stop stop-color="#68cfc7"/><stop offset=".4" stop-color="#68cfc7"/><stop offset=".5" stop-color="#ffaf65"/><stop offset=".6" stop-color="#68cfc7"/><stop offset="1" stop-color="#68cfc7"/></linearGradient></defs>
+<rect width="900" height="480" fill="#102c40"/><rect width="900" height="480" fill="url(#grid)"/>
+<rect x="24" y="24" width="659" height="432" rx="22" fill="#1a4053" fill-opacity=".55" stroke="#81cbc6" stroke-width="2" stroke-dasharray="9 8"/>
+<g font-size="24"><text x="54" y="73" fill="#93ddd3">Inside the cryostat · 77 K</text><text x="718" y="73">Warm side</text></g>
+<path d="M70 330H380" stroke="url(#hot)" stroke-width="17" stroke-linecap="round"/>
+<path d="M136 330V189H382M315 330V252H382M473 220H515m115 0h64m19 0h117" stroke="#86dcd0" stroke-width="4" fill="none"/>
+<path d="M382 149v142l100-71Z" fill="#0d283a" stroke="#f6bf64" stroke-width="4"/>
+<rect x="515" y="175" width="115" height="90" rx="8" stroke="#f6bf64" fill="#0d283a" stroke-width="4"/>
+<g stroke="#fffaf0" stroke-width="5"><path d="M694 189v62m19-62v62m101-43 16 12-16 12" fill="none"/></g>
+<g font-size="25" text-anchor="middle"><text x="407" y="199">+</text><text x="407" y="260">–</text><text x="573" y="229">ADC</text><text x="223" y="156">Voltage taps</text><text x="420" y="332">Gain</text><text x="225" y="389" fill="#ffbf81">Resistive zone</text><text x="703" y="308">Isolation</text><text x="797" y="172">Data</text></g>
+<g fill="#f6bf64" stroke="#102c40" stroke-width="4"><circle cx="136" cy="330" r="11"/><circle cx="315" cy="330" r="11"/></g>
+<path d="M225 358v-18" stroke="#ffbf81" stroke-width="3"/></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="title">
+<title id="title">A chip design loop from specification to layout and verification, with feedback to revise the design.</title>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#80d6c8" opacity=".23"/></pattern>
+<linearGradient id="sea" x2="1" y2="1"><stop stop-color="#0a2035"/><stop offset="1" stop-color="#0c4149"/></linearGradient>
+<path id="arrow" d="M0 0h85l-13-13m13 13-13 13" stroke="#87dfce" stroke-width="4" stroke-linejoin="round" fill="none"/>
+</defs>
+<rect width="900" height="480" fill="url(#sea)"/><rect width="900" height="480" fill="url(#dots)"/>
+<g stroke="#86dece" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="100" y="85" width="130" height="153" rx="11"/><path d="M126 124h78m-78 37h78m-78 37h78"/>
+<g fill="#f3bb74" stroke="none"><circle cx="154" cy="124" r="10"/><circle cx="187" cy="161" r="10"/><circle cx="143" cy="198" r="10"/></g>
+<use href="#arrow" x="265" y="162"/><use href="#arrow" x="548" y="162"/>
+<rect x="376" y="87" width="148" height="148" rx="7"/>
+<path stroke-width="10" d="M396 108h40v46h-40zM465 175h39v39h-39z" fill="#165764"/>
+<path stroke="#f3bb74" stroke-width="9" d="M396 212h48v-44l24-24h36M481 111v33M417 156v28h24"/>
+<path d="M663 88v148h151"/><path stroke="#f3bb74" stroke-width="6" d="M668 214c32 0 38-8 51-63s23-52 35-20 30 24 56 24"/>
+<path d="M668 155h142" stroke-width="3" stroke-dasharray="7 12"/>
+<path d="M737 338v36q0 16-16 16H181q-16 0-16-16v-36l-13 14m13-14 13 14"/>
+</g>
+<g fill="white" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" font-size="32" font-weight="500"><text x="165" y="298">Specify</text><text x="450" y="298">Lay out</text><text x="737" y="298">Verify</text><text font-size="27" fill="#91dfce" x="450" y="369">Revise and repeat</text></g>
+</svg>
