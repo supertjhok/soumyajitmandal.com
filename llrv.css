@@ -1,0 +1,30 @@
+#analog{padding:clamp(36px,5vw,72px) 0;scroll-margin-top:74px}
+#analog h2{margin:.35em 0;max-width:30ch;text-wrap:balance}
+.pulseIntro{max-width:76ch}
+#pulseLab{margin:2rem 0;background:var(--page);border:1px solid #c4cabe;box-shadow:5px 5px 0 #e9e6d7;padding:clamp(14px,3vw,36px)}
+.pulseTop,.pulseBody,.pulseText{display:flex;gap:2rem;justify-content:space-between;align-items:center}
+.pulseTop{padding-bottom:1rem;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:.6rem;font-weight:600}
+.pulseTop select{padding:.28em .7em;color:var(--ink);background:white;border:1px solid #758983;border-radius:4px;margin-left:.4rem}
+#clockLabel,.pulseUnit,#pulsePick,#pulseValues b,.pulsePlot label{font:600 .92rem var(--mono);color:var(--accent)}
+.pulseBody{margin-top:1.4rem}
+.pulsePlot{width:60%;min-width:0}
+#pulseChart{display:block;width:100%;margin:.7rem 0 1rem;fill:var(--text);font:14px var(--mono)}
+#pulsePick{display:block;width:100%;margin:.3rem 0;height:26px;accent-color:var(--accent);cursor:pointer}
+#pulseValues{flex:1;min-width:240px;display:grid;gap:1.2rem}
+#pulseValues div{border-left:4px solid var(--trace);padding:0 .2em 0 1em;line-height:1.32}
+#pulseValues div:nth-child(2){border-left-style:dashed}
+#pulseValues div:nth-child(3){border-left-style:dotted}
+#pulseValues small{display:block;color:var(--text);margin:.2em 0}
+#pulseValues b{color:var(--trace);font-size:1.18rem}
+.pulseHint{color:var(--text);font-size:.92rem;max-width:88ch}
+#pulseLab .pulseHint{margin:1.2rem 0 0}
+.pulseText{align-items:start}
+.pulseText p{margin:0;flex:1}
+@media(max-width:800px){
+ .pulseBody,.pulseText{display:grid;grid-template-columns:100%;gap:1rem}
+ .pulsePlot{width:100%}
+ #pulseValues{gap:.9em;min-width:0}
+ #pulseValues div{font-size:15px;padding-left:.7rem}
+ #pulseValues b{font-size:1rem}
+ #pulseChart{font-size:17px}
+}
