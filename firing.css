@@ -1,0 +1,83 @@
+.flight{padding:clamp(28px,4vw,65px) 0 70px}
+.flightIntro,.cockpit,.flightEssay,.mixer{display:grid;align-items:center;gap:clamp(24px,4vw,66px)}
+.flightIntro{grid-template-columns:2.3fr 1fr}
+.flight h1{margin:.15em 0}
+.flightIntro p{font-size:clamp(17px,1.45vw,21px);max-width:68ch}
+.flightSketch{width:100%;max-width:330px;justify-self:end}
+.cockpit{grid-template-columns:minmax(245px,1fr) minmax(0,2.4fr);margin:30px 0 20px;gap:26px}
+.flight fieldset{border:0;min-width:0;margin:0;padding:0}
+.flight legend,.scopeTop,.flightNoise .mixer>div>label{font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.flight legend{padding:0;color:var(--accent);margin:0 0 8px}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:17px}
+.readouts label,.flight #sources label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.readouts fieldset label{position:relative;padding:10px 12px;background:#fff;border:1px solid #becac5;border-radius:5px;font-size:16px;font-weight:600;line-height:1.25}
+.readouts fieldset label+label:not(.freq label){margin-top:7px}
+.readouts .freq label{justify-content:center}
+.readouts fieldset label:hover{border-color:var(--accent)}
+.readouts fieldset label:has(:checked){background:#e1f2eb;border-color:var(--accent);color:#00594f;box-shadow:inset 3px 0 var(--accent)}
+.readouts fieldset label:has(:focus-visible){outline:3px solid #d39436;outline-offset:2px}
+.readouts fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+.readouts svg{width:40px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.readouts small{display:block;font-size:13px;font-weight:400;margin-top:3px}
+.flight input{min-width:0;padding:0;accent-color:var(--accent);cursor:pointer}
+.skew{margin-top:13px;font-size:15px}
+.flight input[type=checkbox]{width:17px;height:17px;margin:0}
+.skew:has(:disabled){color:#677074;cursor:default}
+.scope{color:#f3f9e9;background:#102e3b;border-radius:9px;box-shadow:5px 5px 0 #d9d9c6;font:15px/1.45 var(--mono);padding:clamp(18px,2.5vw,30px)}
+.scopeTop,.scopeSlide,.noiseValues span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scopeTop{color:#c0e4df;flex-wrap:wrap}
+.scopeTop strong{text-transform:none;color:#ffc789}
+.scopeTop .hit{color:#91f8ce}
+.scopeNumber{font:500 clamp(33px,4vw,58px)/1.12 var(--mono);letter-spacing:-.045em;margin:.21em 0 .08em}
+#stamp{color:#c2d8d7;font-size:14px}
+#driftPlot{display:block;width:100%;margin:12px 0;cursor:crosshair;overflow:visible}
+#driftPlot text{fill:#cae1e2;font:13px var(--mono)}
+.ticks{stroke:#30505b}
+.zeroLine{stroke:#c8e1e0;stroke-dasharray:3 5}
+.driftFill{fill:#61e8cc;fill-opacity:.13}
+.driftTrace{fill:none;stroke:#84f3cf;stroke-width:2;vector-effect:non-scaling-stroke}
+#dot{fill:#ffbb78;stroke:#132f38;stroke-width:2}
+#cursor{stroke:#ffbb78}
+.scopeSlide button{white-space:nowrap;padding:5px 9px;border-radius:4px;border:1px solid #64828c}
+.scopeSlide button:hover{color:var(--ink);background:var(--pale)}
+#eventNo{height:30px;accent-color:#ffbe7f;width:100%;min-width:0}
+#readFire{display:block;color:#fcd3a5;text-align:center;margin-top:5px}
+#debrief{border-left:3px solid var(--mark);padding:3px 0 3px 15px;max-width:90ch;color:var(--ink);font-weight:600}
+.flight .flightNote{font-size:15px;max-width:95ch;margin-top:14px}
+.flightEssay,.mixer{grid-template-columns:1fr 1fr}
+.flightEssay{margin:46px 0;align-items:start}
+.flight h2{font-size:clamp(28px,2.7vw,38px);margin-bottom:16px}
+.flightEssay p+p{margin-top:12px}
+.flightNoise{background:var(--pale);padding:clamp(18px,3.5vw,48px);border-block:1px solid var(--line);margin-bottom:30px}
+.flightNoise h2{margin-top:10px}
+.flightNoise p{max-width:87ch}
+.mixer{margin:24px 0;padding:24px 0;border-block:1px dashed #a0aba2;gap:30px}
+.mixer select{width:auto;max-width:100%;background:var(--page);padding:5px;border-radius:3px;margin-left:9px}
+#sources{display:flex;gap:9px 20px;flex-wrap:wrap;margin:15px 0}
+.mixer .more{padding:0;text-decoration:underline;text-underline-offset:4px}
+.noiseValues{display:grid;gap:10px}
+.noiseValues span{flex-wrap:wrap;gap:0 10px}
+.noiseValues b{font:600 18px/1.4 var(--mono);color:var(--accent)}
+@media(max-width:900px){
+ .cockpit,.flightEssay,.mixer{grid-template-columns:1fr}
+ .readouts fieldset:nth-child(2){display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+ .readouts fieldset:nth-child(2) label+label{margin:0}
+ .readouts fieldset:nth-child(2) label{align-items:start;flex-direction:column}
+ .flightIntro{grid-template-columns:1fr}
+ .flightSketch{display:none}
+ .flightEssay{margin:32px 0}
+}
+@media(max-width:580px){
+ .flight{width:92%}
+ .readouts fieldset:nth-child(2) label{padding:8px;gap:5px}
+ .readouts small{font-size:12px}
+ .scopeSlide button{padding:6px;font-size:13px}
+ .scope{padding:14px}
+ .scopeTop,#stamp{font-size:12px;letter-spacing:0}
+ .scopeTop{gap:5px}
+ #driftPlot text{font-size:21px}
+ #readFire{font-size:13px}
+ .mixer select{font-size:15px;margin:4px 0;max-width:100%}
+ .noiseValues span{font-size:15px}
+ .noiseValues b{font-size:16px}
+}
